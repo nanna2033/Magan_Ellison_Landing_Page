@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page</title>
+  <style>
+    /* --- CSS Variables & Reset --- */
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 8px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* --- Navigation --- */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-alt);
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.125rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* --- Media / Video Showcase Section --- */
+    .showcase {
+      background-color: var(--bg-alt);
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-inner {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-placeholder {
+      margin-top: 2rem;
+      aspect-ratio: 16 / 9;
+      background: #1e293b;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    /* --- Features Section --- */
+    .features {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+    }
+
+    /* --- Contact / CTA Section --- */
+    .cta-section {
+      background-color: var(--bg-alt);
+      padding: 5rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .signup-form {
+      max-width: 450px;
+      margin: 2rem auto 0;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .signup-form input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+
+    .form-message {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #16a34a;
+      min-height: 1.5rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* --- Responsive Mobile Nav --- */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .signup-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-container">
+      <a href="#" class="logo">BrandName</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact" class="btn">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Build Something Clear, Fast, and Effective</h1>
+    <p>A clean, modern landing page template designed to highlight your product, video, or service without distractions.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Get Started</a>
+      <a href="#showcase" class="btn btn-outline">Watch Video</a>
+    </div>
+  </section>
+
+  <!-- Video / Media Showcase -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-inner">
+      <h2>See It in Action</h2>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">Replace the placeholder below with your embedded YouTube, Vimeo, or HTML5 video.</p>
+      <div class="video-placeholder">
+        <!-- Example: Replace this div content with an <iframe> or <video controls> tag -->
+        <p>[ 16:9 Video Embed Area ]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features" id="features">
+    <h2 class="section-title">Why It Works</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Fast & Lightweight</h3>
+        <p>Built with pure HTML, CSS, and vanilla JavaScript—no heavy frameworks or external dependencies required.</p>
+      </div>
+      <div class="card">
+        <h3>Mobile Responsive</h3>
+        <p>Automatically adapts to desktop, tablet, and smartphone screens with a collapsible navigation menu.</p>
+      </div>
+      <div class="card">
+        <h3>Easy to Customize</h3>
+        <p>Update colors, fonts, and spacing in one place using CSS custom properties at the top of the stylesheet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action / Form -->
+  <section class="cta-section" id="contact">
+    <h2>Ready to Dive In?</h2>
+    <p style="color: var(--text-muted); margin-top: 0.5rem;">Enter your email below to receive updates or get early access.</p>
+    <form class="signup-form" id="signupForm">
+      <input type="email" id="emailInput" placeholder="you@example.com" required />
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+    <div class="form-message" id="formMessage"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="year"></span> BrandName. All rights reserved.</p>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 2. Interactive Form Handling
+    const signupForm = document.getElementById('signupForm');
+    const emailInput = document.getElementById('emailInput');
+    const formMessage = document.getElementById('formMessage');
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (email) {
+        formMessage.textContent = `Thanks! We've registered ${email}.`;
+        emailInput.value = '';
+      }
+    });
+
+    // 3. Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
