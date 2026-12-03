@@ -1,13 +1,14 @@
-/* --- CSS Variables & Reset --- */
+/* --- Pastel Green & Botanical Variables --- */
 :root {
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --radius: 8px;
+  --primary: #3a6b4c;        /* Deep botanical green for buttons & highlights */
+  --primary-hover: #2c523a;  /* Darker forest green on hover */
+  --bg: #f2f7f2;             /* Soft pastel mint/sage background */
+  --bg-alt: #e4efe4;         /* Slightly deeper pastel green for sections */
+  --card-bg: #fbfdfb;        /* Soft off-white with a hint of green */
+  --text: #1c2e22;           /* Deep forest charcoal for readable text */
+  --text-muted: #4b6353;     /* Muted sage-gray for secondary text */
+  --border: #cde0cd;         /* Soft botanical border */
+  --radius: 12px;
   --max-width: 1100px;
 }
 
@@ -25,11 +26,17 @@ html {
   line-height: 1.6;
 }
 
+/* --- Subtle Repeating Floral SVG Pattern on Body --- */
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2388b396' fill-opacity='0.14'%3E%3C!-- Flower 1 --%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Ccircle cx='30' cy='21' r='5'/%3E%3Ccircle cx='30' cy='39' r='5'/%3E%3Ccircle cx='21' cy='30' r='5'/%3E%3Ccircle cx='39' cy='30' r='5'/%3E%3C!-- Leaves --%3E%3Cpath d='M85 80 Q95 70 105 80 Q95 90 85 80 Z'/%3E%3Cpath d='M85 80 Q75 70 65 80 Q75 90 85 80 Z'/%3E%3C!-- Flower 2 --%3E%3Ccircle cx='85' cy='68' r='4.5'/%3E%3Ccircle cx='78' cy='73' r='4.5'/%3E%3Ccircle cx='92' cy='73' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 /* --- Navigation --- */
 header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(242, 247, 242, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   z-index: 100;
@@ -47,7 +54,7 @@ header {
 .logo {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -101,8 +108,8 @@ header {
 }
 
 .btn-outline {
-  background-color: transparent;
-  color: var(--text);
+  background-color: var(--card-bg);
+  color: var(--primary);
   border: 1px solid var(--border);
 }
 
@@ -110,12 +117,38 @@ header {
   background-color: var(--bg-alt);
 }
 
-/* --- Hero Section --- */
+/* --- Hero Section with Corner Floral Accents --- */
 .hero {
+  position: relative;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 5rem 1.5rem;
+  padding: 5.5rem 1.5rem;
   text-align: center;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  pointer-events: none;
+  opacity: 0.35;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,180 C60,120 120,60 180,20' stroke='%235a8f6d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M65,135 C40,125 35,100 60,95 C75,92 80,115 65,135 Z' fill='%2388b396'/%3E%3Cpath d='M105,95 C115,70 140,65 145,90 C148,105 125,110 105,95 Z' fill='%2388b396'/%3E%3Ccircle cx='145' cy='55' r='16' fill='%23f4c2c2'/%3E%3Ccircle cx='165' cy='45' r='14' fill='%23f7d6d6'/%3E%3Ccircle cx='155' cy='32' r='14' fill='%23f4c2c2'/%3E%3Ccircle cx='155' cy='45' r='7' fill='%23e6b85c'/%3E%3C/svg%3E");
+}
+
+.hero::before {
+  top: 10px;
+  left: 10px;
+}
+
+.hero::after {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
 }
 
 .hero h1 {
@@ -155,87 +188,4 @@ header {
 
 .showcase-inner p {
   color: var(--text-muted);
-  margin-top: 0.5rem;
-}
-
-.video-placeholder {
-  margin-top: 2rem;
-  aspect-ratio: 16 / 9;
-  background: #1e293b;
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-/* --- Features Section --- */
-.features {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 5rem 1.5rem;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 3rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-}
-
-.card {
-  padding: 2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-}
-
-.card h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1.25rem;
-}
-
-.card p {
-  color: var(--text-muted);
-}
-
-/* --- Contact / CTA Section --- */
-.cta-section {
-  background-color: var(--bg-alt);
-  padding: 5rem 1.5rem;
-  text-align: center;
-  border-top: 1px solid var(--border);
-}
-
-.cta-section p {
-  color: var(--text-muted);
-  margin-top: 0.5rem;
-}
-
-.signup-form {
-  max-width: 450px;
-  margin: 2rem auto 0;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.signup-form input {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 1rem;
-}
-
-.form-message {
-  margin-top: 1rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #16a34a
+  margin-top: 0.5
